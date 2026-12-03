@@ -1,0 +1,25 @@
+name: Release Pipeline
+
+run-name: Release triggered by ${{ github.actor }} 💩
+
+on: 
+  push:
+    tags:
+      - v*
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create Release
+        env: 
+          GH_TOKEN : ${{ secret.GITHUB_TOKEN }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          gh release create "${TAG}" \ 
+              --repo="${{ github.repository }}" \
+              --title="Release ${TAG#v}" \
+              --generate-notes
